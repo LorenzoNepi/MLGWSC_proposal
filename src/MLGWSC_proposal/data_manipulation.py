@@ -166,7 +166,7 @@ def whiten(
     # We use torch.clamp with a relative floor (1e-20 * max_value_in_channel) instead of
     # a fixed value. This prevents dividing by zero while respecting the natural
     # extremely low magnitudes of gravitational wave signals (e.g., 1e-22).
-    inv_asd = 1.0 / torch.sqrt(torch.clamp(psd, min=psd.amax(dim=1, keepdim=True) * 1e-20))
+    inv_asd = 1.0 / torch.sqrt(torch.clamp(psd, min = psd.amax(dim = 1, keepdim = True) * 1e-20))
 
     # Applying frequency cut-off
     # delta_f = 1 / interval => cutoff_index = hz_cutoff / delta_f = interval * hz_cutoff

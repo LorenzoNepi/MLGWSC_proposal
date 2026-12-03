@@ -290,7 +290,7 @@ def generate_fore_dataloaders(
     # Random shuffling of the indexes to shuffle the foreground data
     num_fore = fore_whitened.shape[0]
     g_fore = torch.Generator().manual_seed(42)  #* Fixed random seed for reproducibility
-    fore_perm = torch.randperm(num_fore, generator=g_fore)
+    fore_perm = torch.randperm(num_fore, generator = g_fore)
 
     # Splitting background training, validation and test tensor
     train_end = round(num_fore * validation_split[0])

@@ -177,7 +177,7 @@ def bc_train_loop(
         #* Implementing gradient clipping: if the computed gradients are massive
         # (causing loss explosions to millions), this scales them down
         # so their total norm doesn't exceed 1.0.
-        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm = 1.0)
 
         # Weight optimization
         optimizer.step()
@@ -429,8 +429,10 @@ def train_gw_resnet(
         patience = scheduler_patience,
         threshold = 0.001
     )
+
     early_stopping = EarlyStopping(
         patience = early_stopping_patience, verbose = verbose, path = path)
+
     # Defining the warmup scheduler: completes warmup within the first ~2 curriculum epochs
     steps_per_epoch = max(1, min(len(back_train_loader), len(fore_train_loader)))
     warmup_steps = min(200, max(10, 2 * steps_per_epoch))

@@ -128,9 +128,14 @@ def model_inference(
             # (batching by hand, DataLoaders and Dataset would introduce a useless overhead)
             with torch.inference_mode():
                 for start in range(0, torch_whitened.shape[0], batch_size):
+                    # Shape: (batch_size, 2, stride * 2048)
                     batch = torch_whitened[start : start + batch_size]
+
                     # Computing the probability that each segment contains a signal
+                    # Shape: (batch_size, 1)
                     logits = model(batch)
+
+                    # Shape: (batch_size, 1) -> (batch_size,)
                     probs = torch.sigmoid(logits).view(-1)
                     all_probs.extend(probs.cpu().tolist())
 
