@@ -357,13 +357,13 @@ class ResNet(nn.Module): # For ResNet152: stages = [3, 8, 36, 3]
         dim_expansion = 1 if basic_block else 4
         self.output = nn.Linear(base_width * 8 * dim_expansion * 2, self.num_classes)
 
-        #*Initialize convolutional weights using Kaiming normal distribution
+        #* Initialize convolutional weights using Kaiming normal distribution
         # to maintain variance stability across deep ReLU layers
         for m in self.modules():
             if isinstance(m, nn.Conv1d):
                 nn.init.kaiming_normal_(m.weight, mode = "fan_out", nonlinearity = "relu")
 
-        #*Zero-initialize the last BatchNorm layer in each residual block.
+        #* Zero-initialize the last BatchNorm layer in each residual block.
         # This makes each residual block behave like an identity function at the start
         # of training (x + 0 = x), drastically improving convergence in very deep networks
         # (Goyal et al., 2018).

@@ -15,7 +15,8 @@ name = "MLGWSC_proposal"
 dynamic = ["version"]
 description = "Project by Lorenzo Nepi for the Computing Methods for Experimental Physiscs and Data Analysis course: proposal for MLGWSC-1 (First Machine Learning Gravitational-Wave Search Mock Data Challenge)"
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 authors = [
   { name = "Lorenzo Nepi", email = "l.nepi@studenti.unipi.it" }
